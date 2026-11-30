@@ -1,0 +1,74 @@
+﻿@model CodeFirstApproach.Models.Student
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0">Student Details</h3>
+                    <p class="mb-0">Complete student information</p>
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered table-striped">
+
+                        <tr>
+                            <th>Student Name</th>
+                            <td>@Html.DisplayFor(model => model.Name)</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>@Html.DisplayFor(model => model.Email)</td>
+                        </tr>
+
+                        <tr>
+                            <th>Course</th>
+                            <td>@Html.DisplayFor(model => model.Course)</td>
+                        </tr>
+
+                        <tr>
+                            <th>Age</th>
+                            <td>@Html.DisplayFor(model => model.Age)</td>
+                        </tr>
+
+                        <tr>
+                            <th>Phone</th>
+                            <td>@Html.DisplayFor(model => model.Phone)</td>
+                        </tr>
+
+                        <tr>
+                            <th>Address</th>
+                            <td>@Html.DisplayFor(model => model.Address)</td>
+                        </tr>
+
+                    </table>
+
+                    <div class="d-flex gap-2 mt-4">
+
+                        <a asp-action="Edit"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-primary">
+                            Edit Student
+                        </a>
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary">
+                            Back to List
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

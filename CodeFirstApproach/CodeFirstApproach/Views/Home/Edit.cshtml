@@ -1,0 +1,114 @@
+﻿@model CodeFirstApproach.Models.Student
+
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Edit Student</h3>
+                    <p class="mb-0">Update student information</p>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Edit" method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">
+                                Student Name
+                            </label>
+                            <input asp-for="Name" class="form-control"
+                                   placeholder="Enter student name" />
+                            <span asp-validation-for="Name"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">
+                                Email Address
+                            </label>
+                            <input asp-for="Email" class="form-control"
+                                   placeholder="Enter email address" />
+                            <span asp-validation-for="Email"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Course" class="form-label">
+                                Course
+                            </label>
+                            <input asp-for="Course" class="form-control"
+                                   placeholder="Enter course name" />
+                            <span asp-validation-for="Course"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Age" class="form-label">
+                                Age
+                            </label>
+                            <input asp-for="Age" class="form-control"
+                                   placeholder="Enter age" />
+                            <span asp-validation-for="Age"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Phone" class="form-label">
+                                Phone Number
+                            </label>
+                            <input asp-for="Phone" class="form-control"
+                                   placeholder="Enter phone number" />
+                            <span asp-validation-for="Phone"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Address" class="form-label">
+                                Address
+                            </label>
+                            <input asp-for="Address" class="form-control"
+                                   placeholder="Enter address" />
+                            <span asp-validation-for="Address"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+
+                            <button type="submit" class="btn btn-primary">
+                                Update Student
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-secondary">
+                                Back to List
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
